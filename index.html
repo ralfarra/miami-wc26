@@ -12,56 +12,43 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Inter', sans-serif; background: #f0f4f8; color: #1a2332; }
 
-  /* Hero */
   .hero {
     background: linear-gradient(135deg, #16324f 0%, #6a2c8f 42%, #e0417d 74%, #ff8c42 100%);
-    color: white;
-    padding: 48px 24px 40px;
-    text-align: center;
+    color: white; padding: 48px 24px 40px; text-align: center;
   }
   .hero .tag { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; margin-bottom: 12px; }
   .hero h1 { font-size: clamp(28px, 6vw, 48px); font-weight: 700; line-height: 1.15; margin-bottom: 10px; }
   .hero .sub { font-size: 16px; opacity: 0.85; margin-bottom: 24px; }
   .hero .dates {
-    display: inline-block;
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 30px;
-    padding: 8px 20px;
-    font-size: 14px;
-    font-weight: 600;
+    display: inline-block; background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 30px;
+    padding: 8px 20px; font-size: 14px; font-weight: 600;
   }
-  .countdown {
-    margin-top: 18px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    opacity: 0.9;
-  }
+  .countdown { margin-top: 18px; font-size: 13px; font-weight: 600; letter-spacing: 1px; opacity: 0.9; }
   .countdown b { font-size: 17px; font-weight: 700; letter-spacing: 0; }
 
-  /* Layout */
+  /* Alert banner */
+  .alert-banner {
+    background: #7f1d1d; color: #fff; padding: 14px 16px; text-align: center;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .alert-banner:hover { background: #991b1b; }
+  .alert-banner span { text-decoration: underline; }
+
   .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
 
-  /* Day tabs */
   .tabs-wrap { background: white; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100; }
   .tabs { display: flex; overflow-x: auto; scrollbar-width: none; max-width: 960px; margin: 0 auto; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
-    flex: none;
-    padding: 14px 20px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #64748b;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-    white-space: nowrap;
-    transition: all 0.2s;
+    flex: none; padding: 14px 20px; font-size: 14px; font-weight: 600; color: #64748b;
+    cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.2s;
   }
   .tab:hover { color: #e0417d; }
   .tab.active { color: #e0417d; border-bottom-color: #e0417d; }
+  .tab.danger { color: #b91c1c; }
+  .tab.danger.active { color: #b91c1c; border-bottom-color: #b91c1c; }
 
-  /* Day content */
   .day-content { display: none; padding: 28px 0; }
   .day-content.active { display: block; }
 
@@ -73,27 +60,24 @@
   .day-header h2 { font-size: 24px; font-weight: 700; color: #1a2332; }
   .day-header .route {
     display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
-    background: #f0f4f8; border-radius: 20px; padding: 6px 14px;
-    font-size: 13px; color: #475569;
+    background: #f0f4f8; border-radius: 20px; padding: 6px 14px; font-size: 13px; color: #475569;
   }
 
-  /* Stops */
   .stops { display: flex; flex-direction: column; gap: 16px; }
   .stop {
     background: white; border-radius: 16px; padding: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    display: flex; gap: 16px; align-items: flex-start;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; gap: 16px; align-items: flex-start;
   }
   .stop-icon {
-    width: 44px; height: 44px; border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 12px; display: flex;
+    align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
   }
   .stop-icon.blue { background: #dbeafe; }
   .stop-icon.green { background: #dcfce7; }
   .stop-icon.orange { background: #ffedd5; }
   .stop-icon.purple { background: #f3e8ff; }
   .stop-icon.pink { background: #fce7f3; }
+  .stop-icon.red { background: #fee2e2; }
   .stop-time { font-size: 12px; font-weight: 600; color: #94a3b8; margin-bottom: 4px; }
   .stop-title { font-size: 16px; font-weight: 700; color: #1a2332; margin-bottom: 6px; }
   .stop-desc { font-size: 14px; color: #475569; line-height: 1.6; }
@@ -102,23 +86,19 @@
     border-radius: 4px; padding: 8px 12px; font-size: 13px; color: #78350f;
   }
   .stop-tip.warn { background: #fee2e2; border-left-color: #dc2626; color: #7f1d1d; }
+  .stop-tip.good { background: #dcfce7; border-left-color: #16a34a; color: #14532d; }
   .stop.headline { border: 2px solid #e0417d; box-shadow: 0 4px 18px rgba(224,65,125,0.16); }
+  .stop.danger { border: 2px solid #dc2626; }
 
-  /* Drive card */
   .drive-card {
     background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px;
-    padding: 14px 20px; display: flex; align-items: center; gap: 12px;
-    font-size: 14px; color: #64748b;
+    padding: 14px 20px; display: flex; align-items: center; gap: 12px; font-size: 14px; color: #64748b;
   }
   .drive-card .drive-icon { font-size: 20px; }
   .drive-card strong { color: #1a2332; }
 
-  /* Booking section */
-  .section-title {
-    font-size: 20px; font-weight: 700; margin: 36px 0 16px;
-    padding-top: 36px; border-top: 1px solid #e2e8f0;
-  }
-  .section-title:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+  .section-title { font-size: 20px; font-weight: 700; margin: 36px 0 16px; padding-top: 36px; border-top: 1px solid #e2e8f0; }
+  .section-title.first { margin-top: 0; padding-top: 0; border-top: none; }
   .booking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
   .booking-card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
   .booking-card .priority {
@@ -136,80 +116,80 @@
     color: #15803d; margin-top: 10px; padding: 6px 10px; background: #f0fdf4; border-radius: 8px;
   }
   .booking-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-  .booking-card p { font-size: 13px; color: #64748b; line-height: 1.5; }
+  .booking-card p { font-size: 13px; color: #64748b; line-height: 1.55; }
   .booking-card a { color: #e0417d; font-weight: 600; text-decoration: none; }
   .booking-card a:hover { text-decoration: underline; }
 
-  /* Tips */
   .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
   .tip-card { background: white; border-radius: 16px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
   .tip-card .tip-emoji { font-size: 28px; margin-bottom: 10px; }
   .tip-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
-  .tip-card p { font-size: 13px; color: #64748b; line-height: 1.5; }
+  .tip-card p { font-size: 13px; color: #64748b; line-height: 1.55; }
   .tip-card.alert { border: 2px solid #fca5a5; }
   .tip-card.alert h4 { color: #b91c1c; }
 
-  /* Decision block */
-  .decide { background: white; border-radius: 16px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; }
-  .decide h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
-  .decide p { font-size: 14px; color: #475569; line-height: 1.6; }
   .verdict-box {
     background: linear-gradient(135deg, #fdf2f8, #fff7ed);
     border: 2px solid #e0417d; border-radius: 16px; padding: 20px; margin-bottom: 16px;
   }
+  .verdict-box.red { background: linear-gradient(135deg, #fef2f2, #fff1f2); border-color: #dc2626; }
   .verdict-box .vlabel { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #e0417d; margin-bottom: 8px; }
+  .verdict-box.red .vlabel { color: #b91c1c; }
   .verdict-box p { font-size: 15px; color: #1a2332; line-height: 1.65; }
+  .verdict-box p + p { margin-top: 10px; }
 
-  /* Footer */
-  footer {
-    margin-top: 48px; padding: 32px 24px; text-align: center;
-    background: #16324f; color: rgba(255,255,255,0.7); font-size: 13px;
-  }
+  /* Compare table */
+  .cmp { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-top: 14px; }
+  .cmp th, .cmp td { padding: 12px 14px; text-align: left; font-size: 13.5px; border-bottom: 1px solid #e2e8f0; }
+  .cmp th { background: #f8fafc; font-weight: 700; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #64748b; }
+  .cmp td.bad { color: #b91c1c; font-weight: 600; }
+  .cmp td.ok { color: #15803d; font-weight: 600; }
+  .cmp tr:last-child td { border-bottom: none; }
+  .cmp-wrap { overflow-x: auto; }
+
+  footer { margin-top: 48px; padding: 32px 24px; text-align: center; background: #16324f; color: rgba(255,255,255,0.7); font-size: 13px; }
   footer strong { color: white; }
   footer a { color: #ff9ec4; text-decoration: none; }
 
   @media (max-width: 600px) { .stop { flex-direction: column; gap: 10px; } }
 
-  /* Full Map */
   #fullmap { height: 520px; width: 100%; }
   .map-controls { background: white; border-bottom: 1px solid #e2e8f0; padding: 14px 16px; }
   .map-controls-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .map-controls-label { font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-right: 4px; }
   .day-toggle {
     display: flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 20px;
-    border: 2px solid transparent; font-size: 13px; font-weight: 600; cursor: pointer;
-    transition: all 0.18s; user-select: none;
+    border: 2px solid transparent; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.18s; user-select: none;
   }
   .day-toggle .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
   .day-toggle.on { color: white; }
   .day-toggle.off { background: white !important; color: #64748b; border-color: #e2e8f0; }
-  .map-legend {
-    display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 16px;
-    background: #f8fafc; border-top: 1px solid #e2e8f0; max-width: 960px; margin: 0 auto;
-  }
+  .map-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 16px; background: #f8fafc; border-top: 1px solid #e2e8f0; max-width: 960px; margin: 0 auto; }
   .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #475569; }
   .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  #map-wrap { position: relative; }
 </style>
 </head>
 <body>
 
-<!-- HERO -->
 <div class="hero">
   <div class="tag">Your first time in Miami</div>
   <h1>England v France<br>The Bronze Final</h1>
   <p class="sub">July 17–19, 2026 &nbsp;·&nbsp; Dallas (DFW) &rarr; Fort Lauderdale (FLL)</p>
-  <div class="dates">American · Confirmation: QSRGPN &nbsp;|&nbsp; Hard Rock Stadium · Sat 5:00 PM</div>
+  <div class="dates">American · QSRGPN &nbsp;|&nbsp; Hyatt House FLL · Sat kickoff 5:00 PM</div>
   <div class="countdown" id="cd">Loading…</div>
 </div>
 
-<!-- DAY TABS -->
+<div class="alert-banner" onclick="showDay('car')">
+  ⚠️ Your rental car is booked at the wrong airport, and the counter closes 4 hours before you land. <span>Fix this first →</span>
+</div>
+
 <div class="tabs-wrap">
   <div class="tabs">
     <div class="tab active" onclick="showDay(1)">Fri Jul 17</div>
     <div class="tab" onclick="showDay(2)">Sat Jul 18 · Match</div>
     <div class="tab" onclick="showDay(3)">Sun Jul 19 · Final</div>
-    <div class="tab" onclick="showDay('book')">Book These</div>
+    <div class="tab danger" onclick="showDay('car')">⚠️ Your Car</div>
+    <div class="tab" onclick="showDay('book')">Bookings</div>
     <div class="tab" onclick="showDay('tips')">Tips</div>
     <div class="tab" onclick="showDay('map')">Full Map</div>
   </div>
@@ -221,32 +201,45 @@
   <div class="day-content active" id="day-1">
     <div class="day-header">
       <div class="day-label">Friday, July 17 &nbsp;·&nbsp; Arrive</div>
-      <h2>Land Late, Sleep Fast</h2>
-      <div class="route">Land 11:58 PM &rarr; Pick up car &rarr; Aventura</div>
+      <h2>Land Late, Ride Free, Sleep</h2>
+      <div class="route">Land 11:58 PM &rarr; Free hotel shuttle &rarr; Dania Beach</div>
     </div>
     <div class="stops">
       <div class="stop">
         <div class="stop-icon blue">✈️</div>
         <div>
-          <div class="stop-time">11:58 PM · American 1393 from DFW</div>
-          <div class="stop-title">Land at Fort Lauderdale (FLL), Terminal 3</div>
-          <div class="stop-desc">Confirmation <strong>QSRGPN</strong>. Bags plus a rental car puts you at the curb around <strong>12:40 AM</strong>. Nothing in Miami is worth doing between midnight and 1 AM when you have a 5 PM kickoff in 92°F heat tomorrow.</div>
-          <div class="stop-tip">Every version of this plan that starts with "we could grab a drink on South Beach" ends with you cooked in the second half tomorrow. Go to bed.</div>
+          <div class="stop-time">8:08 PM CT &rarr; 11:58 PM ET · American 1393</div>
+          <div class="stop-title">DFW to Fort Lauderdale (FLL), Terminal 3</div>
+          <div class="stop-desc">Confirmation <strong>QSRGPN</strong>. 2 hr 50 min in the air. Remember Miami is <strong>an hour ahead of Dallas</strong> — you lose an hour on the way out and get it back Sunday.</div>
         </div>
       </div>
 
-      <div class="drive-card">
-        <div class="drive-icon">🚗</div>
-        <div>FLL &rarr; <strong>Aventura / Sunny Isles</strong>. About <strong>15–20 minutes</strong> south on I-95 or US-1. At this hour, no traffic.</div>
+      <div class="stop">
+        <div class="stop-icon green">🚐</div>
+        <div>
+          <div class="stop-time">~12:20 AM · Free · Runs 24/7</div>
+          <div class="stop-title">Call the Hyatt House shuttle — don't book an Uber</div>
+          <div class="stop-desc">Your hotel runs a <strong>complimentary 24/7 on-demand airport shuttle</strong>. Once you have bags, call <strong>(954) 922-0271</strong> and <strong>press option 4</strong> to reach the driver directly. Pickup is on the <strong>arrivals level</strong> — between Terminals 1 &amp; 2, between Terminals 2 &amp; 3, or at the end of Terminal 4. You land at T3, so wait between T2 and T3.</div>
+          <div class="stop-tip good">✅ This is why you don't need a car Friday night at all — which matters, because the car you booked is at the wrong airport and shut. See the <strong>⚠️ Your Car</strong> tab.</div>
+        </div>
       </div>
 
       <div class="stop">
         <div class="stop-icon purple">🏨</div>
         <div>
-          <div class="stop-time">~1:00 AM · Check in</div>
-          <div class="stop-title">Base in Aventura or Sunny Isles — not South Beach</div>
-          <div class="stop-desc">This is the highest-leverage call of the trip and the instinct is wrong. You're flying into <strong>Fort Lauderdale</strong>, and Hard Rock Stadium sits <em>between</em> FLL and Miami. Basing in Aventura puts you <strong>15 min from the airport</strong> on both ends and <strong>15 min from the stadium</strong>. South Beach is 45 min from FLL in the wrong direction — it costs you about two hours of driving across the weekend.</div>
-          <div class="stop-tip">The clincher: <strong>Aventura has a Brightline station</strong>, and the free match-day shuttle to Hard Rock leaves from it. You'll use that tomorrow instead of fighting stadium parking.</div>
+          <div class="stop-time">~12:45 AM · Check in</div>
+          <div class="stop-title">Hyatt House Fort Lauderdale Airport – South &amp; Cruise Port</div>
+          <div class="stop-desc"><strong>90 SW 18th Ave, Dania Beach, FL 33004</strong> · (954) 922-0271<br>Confirmation <strong>40023B22797096</strong> · Studio Double Suite · 1 adult · 2 nights<br>Booked as a <strong>Standard Room Free Night</strong> on World of Hyatt points (the Chase transfer you did today). Free hot breakfast, free WiFi, full kitchen, outdoor pool, 24-hour gym and market.</div>
+          <div class="stop-tip">The reservation is guaranteed on points so the room won't be released, but a quick call to note a <strong>post-midnight arrival</strong> takes ten seconds and saves any front-desk confusion. Check-in officially opened at 3 PM.</div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-icon orange">😴</div>
+        <div>
+          <div class="stop-time">1:15 AM · Plan nothing</div>
+          <div class="stop-title">Go to bed</div>
+          <div class="stop-desc">You have a 5 PM kickoff tomorrow in 92°F heat and 80% humidity, in a stadium with no air conditioning in the bowl. Nothing in Miami between 1 and 3 AM is worth being wrecked in the second half for.</div>
         </div>
       </div>
     </div>
@@ -257,16 +250,25 @@
     <div class="day-header">
       <div class="day-label">Saturday, July 18 &nbsp;·&nbsp; Match Day</div>
       <h2>England v France · Bronze Final</h2>
-      <div class="route">Beach morning &rarr; Shuttle &rarr; Kickoff 5:00 PM</div>
+      <div class="route">Beach morning &rarr; Free shuttle &rarr; Kickoff 5:00 PM</div>
     </div>
     <div class="stops">
       <div class="stop">
-        <div class="stop-icon green">🌊</div>
+        <div class="stop-icon green">🍳</div>
         <div>
-          <div class="stop-time">8:30 AM · Go early and mean it</div>
+          <div class="stop-time">8:00 AM · Included in your rate</div>
+          <div class="stop-title">Free hot breakfast at the hotel</div>
+          <div class="stop-desc">Hyatt House does a proper hot breakfast, not a sad muffin basket. Eat well — today is a heat endurance event and you won't eat again properly until after the match.</div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-icon blue">🌊</div>
+        <div>
+          <div class="stop-time">9:00 AM · 10 min away · Go early</div>
           <div class="stop-title">Hollywood Beach Broadwalk</div>
-          <div class="stop-desc">A 2.5-mile paved oceanfront promenade 15 min from your base — old Florida, unpolished, no velvet rope, and a fraction of the posing you get on Ocean Drive. Coffee, walk, swim, done. Save the famous Miami stuff for tomorrow when you have a full day for it.</div>
-          <div class="stop-tip">By 10 AM it's <strong>90°F at 80% humidity</strong>. You're burning energy you need for a stadium with no air conditioning in the bowl. Be off the sand by 10:30.</div>
+          <div class="stop-desc">Genuine luck of your hotel's location: you're in Dania Beach, and the <strong>Hollywood Beach Broadwalk</strong> is ten minutes south. A 2.5-mile paved oceanfront promenade — old Florida, unpolished, no velvet rope, and a fraction of the posing you'd get on Ocean Drive. Coffee, walk, swim. <strong>Dania Beach Pier</strong> is even closer if you want to keep it to an hour.</div>
+          <div class="stop-tip">By 10:30 it's <strong>90°F at 80% humidity</strong>. Be off the sand by then. Save the famous Miami stuff for tomorrow — you have a full day for it and none of it survives an afternoon in July anyway.</div>
         </div>
       </div>
 
@@ -275,7 +277,7 @@
         <div>
           <div class="stop-time">11:30 AM · Eat properly now</div>
           <div class="stop-title">Early lunch — not at the stadium</div>
-          <div class="stop-desc">Stadium concessions on a World Cup knockout day mean 45-minute lines and $19 for something sad. North Miami Beach and Aventura are dense with excellent, cheap Latin food — Colombian, Venezuelan, Cuban, Peruvian. Best-value meal of the trip and it takes 40 minutes.</div>
+          <div class="stop-desc">Stadium concessions on a World Cup knockout day mean 45-minute lines and $19 for something sad. Dania Beach and Hollywood are full of cheap, excellent Latin food — Colombian, Venezuelan, Cuban, Peruvian. Best-value meal of the trip, 40 minutes.</div>
         </div>
       </div>
 
@@ -292,10 +294,10 @@
       <div class="stop">
         <div class="stop-icon purple">🚌</div>
         <div>
-          <div class="stop-time">2:15 PM · Free · No pre-registration</div>
-          <div class="stop-title">Game Day Express shuttle from Aventura Brightline</div>
-          <div class="stop-desc">Miami-Dade runs <strong>free</strong> coach shuttles to Hard Rock from <strong>Aventura Brightline, Golden Glades, the MLK Metrorail station and the Seminole Hard Rock Hotel</strong>. They start 3.5 hours before kickoff (so from 1:30 PM) and run until 2 hours after the whistle. Show that day's match ticket and board — that's it.</div>
-          <div class="stop-tip warn">⚠️ <strong>Do not drive to the stadium without a pre-paid parking pass.</strong> You won't find one on the day, and the post-match exit queue is the worst hour of any trip to Hard Rock. Most fans don't know the shuttle exists and drive anyway — let them.</div>
+          <div class="stop-time">2:00 PM · Free · No pre-registration</div>
+          <div class="stop-title">Get to Golden Glades, then ride free to the stadium</div>
+          <div class="stop-desc">Miami-Dade runs <strong>free</strong> Game Day Express coaches to Hard Rock from four hubs. The one that matters to you is <strong>Golden Glades Transit Center</strong> — about <strong>18 minutes</strong> from Dania Beach, straight down I-95. Shuttles start 3.5 hours before kickoff (1:30 PM) and run until 2 hours after the whistle. Show that day's match ticket and board. That's the whole process.</div>
+          <div class="stop-tip warn">⚠️ <strong>Do not drive to the stadium itself.</strong> Match-day parking without a pre-paid pass is not happening, and the post-match exit queue is the worst hour of any trip to Hard Rock. Note the shuttle <em>lots</em> (Golden Glades is Lot 95) still need a paid parking pass — so if you don't sort a car, just Uber to Golden Glades for ~$25 and ride free from there.</div>
         </div>
       </div>
 
@@ -304,17 +306,17 @@
         <div>
           <div class="stop-time">3:00 PM · Two hours early, not one</div>
           <div class="stop-title">At the turnstiles</div>
-          <div class="stop-desc">FIFA's official line is 60–90 minutes. Ignore it. This is a World Cup knockout match with <strong>three separate security checkpoints</strong> and a full house of England and France support. Two hours gets you in relaxed, fed, and in your seat for the anthems. Ninety minutes gets you in during the 6th minute.</div>
+          <div class="stop-desc">FIFA's official line is 60–90 minutes. Ignore it. This is a World Cup knockout match with <strong>three separate security checkpoints</strong> and a full house of England and France support. Two hours gets you in relaxed and in your seat for the anthems. Ninety minutes gets you in during the 6th minute.</div>
         </div>
       </div>
 
       <div class="stop headline">
-        <div class="stop-icon pink">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+        <div class="stop-icon pink">⚽</div>
         <div>
           <div class="stop-time">5:00 PM · Match 103 · Hard Rock Stadium</div>
           <div class="stop-title">England v France — the Bronze Final</div>
-          <div class="stop-desc">Kane against Mbappé, a week after Spain shut France out and England shipped two in the last minutes to Argentina. Two wounded, furious squads and no tomorrow. This is also the <strong>last World Cup match Miami will ever host</strong>.</div>
-          <div class="stop-tip warn">⏱️ <strong>The bronze final has extra time and penalties.</strong> It is not an exhibition. Level after 90 means this runs to <strong>8 PM or later</strong>. Book nothing before 9.</div>
+          <div class="stop-desc">Kane against Mbappé, a week after Spain shut France out and England shipped two in the last minutes to Argentina. Two wounded, furious squads and no tomorrow. It's also the <strong>last World Cup match Miami will ever host</strong> — Hard Rock had seven and this is the seventh.</div>
+          <div class="stop-tip warn">⏱️ <strong>The bronze final has extra time and penalties.</strong> It is not an exhibition. Level after 90 means this runs to <strong>8 PM or later</strong>.</div>
         </div>
       </div>
 
@@ -323,16 +325,16 @@
         <div>
           <div class="stop-time">~7:00 PM · Full time</div>
           <div class="stop-title">Let the stampede go without you</div>
-          <div class="stop-desc">Everyone leaves at once and stands in the same queue. Stay in your seat 20–30 minutes, let it thin out, then walk. The shuttle runs for two hours after the whistle — you have room.</div>
+          <div class="stop-desc">Everyone leaves at once and stands in the same queue. Stay in your seat 20–30 minutes, let it thin, then walk. The shuttle runs two hours past the whistle — you have room.</div>
         </div>
       </div>
 
       <div class="stop">
-        <div class="stop-icon green">🍽️</div>
+        <div class="stop-icon green">🍸</div>
         <div>
-          <div class="stop-time">9:30 PM · Back near base</div>
-          <div class="stop-title">Late dinner, wherever the noise is</div>
-          <div class="stop-desc">Win or lose, an England–France crowd does not go quietly, and Sunny Isles and Aventura will be full of it. This is the night of the trip — tomorrow you have nothing to be up for except a 3 PM kickoff you're watching on a screen.</div>
+          <div class="stop-time">9:30 PM · H-Bar, in your hotel · Open 5–11 PM daily</div>
+          <div class="stop-title">Last drink downstairs</div>
+          <div class="stop-desc">Your hotel's <strong>H-Bar runs 5 PM–11 PM daily</strong>, which lands perfectly after a match that ends around 7–8. Win or lose, an England–France crowd doesn't go quietly. Zero travel, and tomorrow is a noon checkout, so there's no reason to be disciplined.</div>
         </div>
       </div>
     </div>
@@ -348,22 +350,23 @@
 
     <div class="verdict-box">
       <div class="vlabel">The hookah question — answered</div>
-      <p><strong>Yes, it works — but only at one place.</strong> Most Arabic hookah lounges in South Florida are night venues: <strong>PIPA opens 5 PM, Limbo opens 6 PM, Argo runs its hookah specials 8–11 PM</strong>. The Final kicks off at <strong>3 PM</strong>. They're all shut. <strong>Grails Wynwood opens 11 AM Sunday, has hookah on the patio and 75+ TVs, and is showing all 64 matches through the Final</strong> — and it's two blocks from Wynwood Walls, so it doubles as your first-timer sightseeing. That's the whole Sunday, solved.</p>
+      <p><strong>Yes, it works — but only at one place.</strong> Most Arabic hookah lounges in South Florida are night venues: <strong>PIPA opens 5 PM, Limbo opens 6 PM, Argo runs hookah 8–11 PM</strong>. The Final kicks off at <strong>3 PM</strong>. They're all shut.</p>
+      <p><strong>Grails Wynwood opens 11 AM Sunday</strong>, has hookah on the patio and 75+ TVs, no cover ever, and is showing all 64 matches through the Final — and it's <strong>two blocks from Wynwood Walls</strong>, so it doubles as your first-timer sightseeing. That's your whole Sunday, solved in one stop.</p>
     </div>
 
     <div class="stops">
       <div class="stop">
-        <div class="stop-icon blue">🧳</div>
+        <div class="stop-icon green">🍳</div>
         <div>
-          <div class="stop-time">9:00 AM · Check out, bags in the car</div>
-          <div class="stop-title">Leave Aventura — you're not coming back</div>
-          <div class="stop-desc">Everything today runs south and then straight to the airport. Load the car once. You do need the rental today, so keep it.</div>
+          <div class="stop-time">8:30 AM · Free breakfast, then check out</div>
+          <div class="stop-title">Check out early — you're not coming back</div>
+          <div class="stop-desc">Official checkout is <strong>12:00 PM</strong>, but leave by 9:00. Everything today runs south and then straight to the airport, so load the bags once and don't return. You'll want that car sorted — see the <strong>⚠️ Your Car</strong> tab.</div>
         </div>
       </div>
 
       <div class="drive-card">
         <div class="drive-icon">🚗</div>
-        <div>Aventura &rarr; <strong>South Beach</strong>. About <strong>40 minutes</strong> down Collins Ave or I-95.</div>
+        <div>Dania Beach &rarr; <strong>South Beach</strong>. About <strong>30 minutes</strong> down I-95 or A1A.</div>
       </div>
 
       <div class="stop">
@@ -371,8 +374,8 @@
         <div>
           <div class="stop-time">9:45 AM · ~1 hour · First-timer box #1</div>
           <div class="stop-title">Ocean Drive &amp; the Art Deco District</div>
-          <div class="stop-desc">The pastel hotels, the neon, the lifeguard towers — this is the Miami postcard and you should see it once. Walk Ocean Drive from about 8th to 14th, cut onto the sand, then leave. It's genuinely beautiful in the morning light and genuinely unbearable by noon.</div>
-          <div class="stop-tip">Go now, not later. Ocean Drive before 11 AM is calm and photogenic; after that it's touristy, expensive and 90°F. <strong>Do not eat here</strong> — the sidewalk restaurants are famous for surprise 20% service charges.</div>
+          <div class="stop-desc">The pastel hotels, the neon, the lifeguard towers — the Miami postcard, and you should see it once. Walk Ocean Drive roughly 8th to 14th, cut onto the sand, then leave. Genuinely beautiful in morning light and genuinely unbearable by noon.</div>
+          <div class="stop-tip">Go now, not later. <strong>Do not eat here</strong> — the sidewalk restaurants are notorious for auto-adding an 18–20% service charge and then leaving the tip line blank.</div>
         </div>
       </div>
 
@@ -386,14 +389,14 @@
         <div>
           <div class="stop-time">11:15 AM · ~1.5 hours · First-timer box #2</div>
           <div class="stop-title">Little Havana — Calle Ocho</div>
-          <div class="stop-desc">The best hour and a half in Miami. Walk <strong>SW 8th Street</strong>: <strong>Domino Park</strong> (Máximo Gómez) where the old guys have been playing since the 70s, the cigar rollers, <strong>Ball &amp; Chain</strong> for live son cubano, and a <strong>cortadito and a croqueta at Versailles</strong> — the walk-up window, not the dining room. This is the part of Miami that isn't performing for you.</div>
-          <div class="stop-tip">Order at the <em>ventanita</em> (walk-up window) like a local: <strong>"un cortadito y una croqueta."</strong> It'll cost about $4 and it's the best thing you'll eat all weekend.</div>
+          <div class="stop-desc">The best ninety minutes in Miami. Walk <strong>SW 8th Street</strong>: <strong>Domino Park</strong> (Máximo Gómez), where the old guys have been playing since the 70s; the cigar rollers; <strong>Ball &amp; Chain</strong> for live son cubano; and a <strong>cortadito and a croqueta at Versailles</strong>. This is the part of Miami that isn't performing for you.</div>
+          <div class="stop-tip">Order at the <em>ventanita</em> — the walk-up window, not the dining room. <strong>"Un cortadito y una croqueta."</strong> About $4, ninety seconds, and better than any $30 brunch on Ocean Drive.</div>
         </div>
       </div>
 
       <div class="drive-card">
         <div class="drive-icon">🚗</div>
-        <div>Little Havana &rarr; <strong>Wynwood</strong>. About <strong>15 minutes</strong>. Park once here — you'll walk to the bar.</div>
+        <div>Little Havana &rarr; <strong>Wynwood</strong>. About <strong>15 minutes</strong>. Park in a garage here and leave the car — you'll walk to the bar.</div>
       </div>
 
       <div class="stop">
@@ -401,8 +404,8 @@
         <div>
           <div class="stop-time">1:00 PM · ~1 hour · First-timer box #3</div>
           <div class="stop-title">Wynwood Walls</div>
-          <div class="stop-desc">An entire warehouse district turned over to large-scale street art, and the one thing in Miami you'd actually regret skipping. Tickets for the Walls proper are timed — but honestly the surrounding streets are free, just as good, and shaded enough to survive at 1 PM.</div>
-          <div class="stop-tip">Park in a garage here and leave the car until you fly. Wynwood street parking on a Sunday is a losing game, and you're about to spend three hours at a bar.</div>
+          <div class="stop-desc">An entire warehouse district turned over to large-scale street art, and the one thing in Miami you'd actually regret skipping. Tickets for the Walls proper are timed — but the surrounding streets are free, just as good, and shaded enough to survive at 1 PM.</div>
+          <div class="stop-tip">Wynwood street parking on a Sunday is a losing game. Garage it once — you're about to spend three hours at a bar two blocks away.</div>
         </div>
       </div>
 
@@ -411,8 +414,8 @@
         <div>
           <div class="stop-time">2:15 PM · Grails Miami · 2800 N Miami Ave</div>
           <div class="stop-title">Hookah on the patio + the World Cup Final</div>
-          <div class="stop-desc">Two blocks from Wynwood Walls. Open <strong>11 AM–12 AM Sunday</strong>, <strong>no cover charge ever</strong>, <strong>75+ TVs</strong>, and hookah service on the Miami Vice patio. They're showing every one of the 64 matches through the Final. Get there 45 minutes early to claim your table, order food and get the hookah lit before kickoff.</div>
-          <div class="stop-tip warn">📞 <strong>Reserve now — (305) 912-9924.</strong> Grails says reservations are strongly recommended for marquee fixtures and knockout rounds, and this is <em>the</em> marquee fixture. It's the single biggest bar day of the year in a World Cup host city. Do not show up at 2:15 hoping.</div>
+          <div class="stop-desc">Two blocks from Wynwood Walls. Open <strong>11 AM–12 AM Sunday</strong>, <strong>no cover charge ever</strong>, <strong>75+ TVs</strong>, hookah service on the Miami Vice patio, and they're showing every one of the 64 matches through the Final. Arrive 45 minutes early to claim the table, order food, and get the hookah lit before kickoff.</div>
+          <div class="stop-tip warn">📞 <strong>Reserve now — (305) 912-9924.</strong> Grails says reservations are strongly recommended for marquee fixtures and knockout rounds, and this is <em>the</em> marquee fixture: the single biggest bar day of the year in a host city. Do not show up at 2:15 hoping.</div>
         </div>
       </div>
 
@@ -421,102 +424,181 @@
         <div>
           <div class="stop-time">3:00 PM · MetLife Stadium, New Jersey</div>
           <div class="stop-title">The Final — Spain v Argentina</div>
-          <div class="stop-desc">Messi's last World Cup match against the European champions, and the <strong>first live halftime show in World Cup history</strong> — Madonna, Shakira, BTS, Justin Bieber and Burna Boy, eleven minutes. You're in a host city, in Wynwood, with a hookah, watching the whole thing. This is a good outcome.</div>
+          <div class="stop-desc">Messi's last World Cup match against the European champions, and the <strong>first live halftime show in World Cup history</strong> — Madonna, Shakira, BTS, Justin Bieber and Burna Boy, eleven minutes. You're in a host city, in Wynwood, with a hookah, watching the whole thing.</div>
         </div>
       </div>
 
       <div class="stop">
         <div class="stop-icon blue">🏃</div>
         <div>
-          <div class="stop-time">4:25 PM · ~75th minute · This will hurt</div>
+          <div class="stop-time">4:20 PM · ~75th minute · This will hurt</div>
           <div class="stop-title">Walk out. Seriously.</div>
-          <div class="stop-desc">Wynwood to FLL is <strong>40 minutes</strong> and your flight is at 7:11 PM. Leaving on 75 minutes puts you at the airport at 5:10 with a comfortable margin. Watch the last fifteen on your phone at Gate D — a fair price for having been there.</div>
-          <div class="stop-tip warn">If it goes to <strong>extra time</strong>, you're watching penalties at 30,000 feet. That's the deal. There is no version of this where you see the trophy lifted and make the flight.</div>
+          <div class="stop-desc">Wynwood to FLL is <strong>40 minutes</strong> and you're returning a car first. Leaving on 75 minutes puts you at the airport around 5:10 with a real margin. Watch the last fifteen on your phone at the gate — a fair price for having been there.</div>
+          <div class="stop-tip warn">If it goes to <strong>extra time</strong>, you're watching penalties at 30,000 feet. There is no version of this where you see the trophy lifted and make the flight.</div>
         </div>
-      </div>
-
-      <div class="drive-card">
-        <div class="drive-icon">🚗</div>
-        <div>Wynwood &rarr; <strong>FLL</strong>, dropping the rental car. About <strong>40 minutes</strong> — add 15 for the return shuttle.</div>
       </div>
 
       <div class="stop">
         <div class="stop-icon green">✈️</div>
         <div>
-          <div class="stop-time">7:11 PM · American 1868 to DFW</div>
+          <div class="stop-time">7:11 PM ET &rarr; 9:23 PM CT · American 1868</div>
           <div class="stop-title">Wheels up — home 9:23 PM</div>
-          <div class="stop-desc">Three hours and twelve minutes. Confirmation <strong>QSRGPN</strong>. You saw a World Cup knockout match, ate at a ventanita, walked Wynwood, and smoked hookah through the Final. In 43 hours.</div>
+          <div class="stop-desc">3 hr 12 min, and you get your hour back. Confirmation <strong>QSRGPN</strong>. You saw a World Cup knockout match, ate at a ventanita, walked Wynwood, and smoked hookah through the Final. In 43 hours, on your first trip to Miami.</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- BOOK THESE -->
+  <!-- CAR -->
+  <div class="day-content" id="day-car">
+    <div class="day-header">
+      <div class="day-label" style="color:#b91c1c">Action required &nbsp;·&nbsp; Do this today</div>
+      <h2>Your rental car does not work</h2>
+      <div class="route">Expedia itinerary #73497368806839 · U-Save Car Rental</div>
+    </div>
+
+    <div class="verdict-box red">
+      <div class="vlabel">The problem, in one line</div>
+      <p>You booked a car at <strong>Miami International (MIA)</strong> for <strong>7:00 PM Friday</strong>. You are landing at <strong>Fort Lauderdale (FLL)</strong> at <strong>11:58 PM Friday</strong> — a different airport 28 miles away, four hours after U-Save's counter has closed for the night.</p>
+      <p>At 7:00 PM Friday you have not left Dallas yet. Your flight doesn't even push back until 8:08 PM Central, which is <strong>9:08 PM Miami time</strong>. There is no sequence of events in which you collect this car.</p>
+    </div>
+
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <tr><th>&nbsp;</th><th>What you booked</th><th>What's actually true</th></tr>
+        <tr>
+          <td><strong>Airport</strong></td>
+          <td class="bad">4111 NW 27th St, Miami — MIA</td>
+          <td>You fly in and out of <strong>FLL</strong>, 28 mi / ~40 min north</td>
+        </tr>
+        <tr>
+          <td><strong>Pick-up</strong></td>
+          <td class="bad">Fri Jul 17, 7:00 PM</td>
+          <td>You land <strong>11:58 PM</strong>. U-Save closes <strong>8:00 PM</strong> Friday</td>
+        </tr>
+        <tr>
+          <td><strong>Drop-off</strong></td>
+          <td class="bad">Sun Jul 19, 7:00 PM at MIA</td>
+          <td>Your flight departs <strong>FLL at 7:11 PM</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Cost</strong></td>
+          <td class="ok">$10.92 paid (OneKeyCash)</td>
+          <td>Trivial to walk away from — cancel link is in the Expedia email</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section-title">What to do instead</div>
+    <div class="stops">
+      <div class="stop danger">
+        <div class="stop-icon red">1️⃣</div>
+        <div>
+          <div class="stop-time">Right now · 2 minutes</div>
+          <div class="stop-title">Cancel the U-Save booking</div>
+          <div class="stop-desc">Open the Expedia confirmation email for itinerary <strong>#73497368806839</strong> and hit <strong>Cancel booking</strong>. You paid $10.92 in fees and OneKeyCash — this is a rounding error, not a sunk cost worth defending. If you'd rather talk to someone, U-Save MIA is <strong>305-501-2851</strong>.</div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-icon green">2️⃣</div>
+        <div>
+          <div class="stop-time">Then · Rebook at the right airport</div>
+          <div class="stop-title">Rent from the FLL Rental Car Center instead</div>
+          <div class="stop-desc">FLL's rental center is on-airport, and the major agencies there run late or 24 hours — which matters when you're landing at midnight. Two sensible shapes:</div>
+          <div class="stop-tip good"><strong>Option A — Sunday only (cheapest, recommended).</strong> Skip the car entirely for Fri and Sat: the <strong>hotel's free 24/7 shuttle</strong> covers Friday night, and Saturday you want the <strong>free Game Day Express</strong> anyway (a car is a liability on match day — no parking pass, brutal exit queue). Pick up Sunday ~9 AM at FLL, drop by 5:00 PM. One day, and it's the only day you actually need it.</div>
+          <div class="stop-tip"><strong>Option B — Sat morning to Sun 5 PM.</strong> More flexibility for the Saturday beach morning and driving yourself to Golden Glades, but you'll pay for a parking pass at the shuttle lot and the car sits idle all match. Only worth it if you want to roam Saturday.</div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-icon blue">3️⃣</div>
+        <div>
+          <div class="stop-time">Sanity check the times</div>
+          <div class="stop-title">Whatever you book, drop it by 5:00 PM Sunday</div>
+          <div class="stop-desc">Your flight is <strong>7:11 PM from FLL</strong>. Returning the car by <strong>5:00 PM</strong> leaves a real margin for the return shuttle and bag drop. Do not book a 7:00 PM drop-off again — that was the original mistake at the other end of the trip.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict-box">
+      <div class="vlabel">If you'd rather skip the car entirely</div>
+      <p>It's viable but worse. Friday is free on the hotel shuttle and Saturday is fine by Uber to Golden Glades (~$25) plus the free coach. The problem is <strong>Sunday</strong>: you check out at noon with luggage and never return to the hotel, so you'd be dragging a suitcase through South Beach, Little Havana and Wynwood, then paying roughly <strong>$115 in Ubers</strong> across four legs. A one-day rental costs about the same and solves the bag problem. <strong>Rent for Sunday.</strong></p>
+    </div>
+  </div>
+
+  <!-- BOOKINGS -->
   <div class="day-content" id="day-book">
-    <div class="section-title" style="margin-top:0;padding-top:0;border-top:none;">Do these today</div>
+    <div class="section-title first">Everything that's booked — and what isn't</div>
     <div class="booking-grid">
       <div class="booking-card urgent-card">
-        <div class="priority urgent">Urgent · Do now</div>
-        <h4>💨 Grails Wynwood — Final reservation</h4>
-        <p>The only hookah lounge that's actually open for a 3 PM kickoff. No cover, but reservations are strongly recommended for knockout fixtures — and the Final is the biggest bar day of the year.<br><br><strong>📞 <a href="tel:+13059129924">(305) 912-9924</a></strong><br>2800 N Miami Ave · <a href="https://grailsmiami.com/fifa-world-cup/" target="_blank">grailsmiami.com</a></p>
+        <div class="priority urgent">Broken · Fix today</div>
+        <h4>🚗 U-Save car — wrong airport, wrong times</h4>
+        <p>Expedia itinerary <strong>73497368806839</strong>. Booked at <strong>MIA</strong> for Fri 7:00 PM–Sun 7:00 PM. You land at FLL at 11:58 PM and fly out of FLL at 7:11 PM. Cancel it and rebook at FLL.<br><br>📞 <a href="tel:+13055012851">305-501-2851</a> · $10.92 paid</p>
       </div>
       <div class="booking-card urgent-card">
-        <div class="priority urgent">Urgent · Do now</div>
-        <h4>🏨 Hotel — Aventura / Sunny Isles</h4>
-        <p>Two nights, Fri 17 &amp; Sat 18. Base north, near the Aventura Brightline station. It is 15 min from FLL and 15 min from the stadium. Do not book South Beach.</p>
+        <div class="priority urgent">Not booked · Do now</div>
+        <h4>💨 Grails Wynwood — the Final</h4>
+        <p>The only hookah lounge open for a 3 PM kickoff. No cover, but reservations are strongly recommended for knockout fixtures — and this is the biggest bar day of the year.<br><br>📞 <a href="tel:+13059129924">(305) 912-9924</a><br>2800 N Miami Ave · <a href="https://grailsmiami.com/fifa-world-cup/" target="_blank">grailsmiami.com</a></p>
       </div>
-      <div class="booking-card">
-        <div class="priority important">Important</div>
-        <h4>🚗 Rental car at FLL</h4>
-        <p>Worth it <em>only</em> because of the Sunday plan — South Beach to Little Havana to Wynwood is not a rideshare-friendly chain. Pick up Friday night at Terminal 3, drop Sunday.</p>
+      <div class="booking-card confirmed-card">
+        <div class="priority confirmed">Confirmed</div>
+        <h4>🏨 Hyatt House FLL – South &amp; Cruise Port</h4>
+        <p>90 SW 18th Ave, Dania Beach, FL 33004<br>Studio Double Suite · Fri 17 – Sun 19 · check-out <strong>12:00 PM</strong><br>Free Night on points · free hot breakfast · <strong>free 24/7 FLL shuttle</strong> (call, option 4)<br>📞 <a href="tel:+19549220271">(954) 922-0271</a></p>
+        <div class="confirmed-badge">✅ Confirmation 40023B22797096</div>
       </div>
       <div class="booking-card confirmed-card">
         <div class="priority confirmed">Confirmed</div>
         <h4>✈️ Flights — American</h4>
-        <p>DFW→FLL AA1393, Fri 8:08 PM–11:58 PM.<br>FLL→DFW AA1868, Sun 7:11 PM–9:23 PM.</p>
+        <p>AA1393 · DFW 8:08 PM → FLL 11:58 PM, Fri Jul 17<br>AA1868 · FLL 7:11 PM → DFW 9:23 PM, Sun Jul 19<br>Miami is 1 hour ahead of Dallas.</p>
         <div class="confirmed-badge">✅ Confirmation QSRGPN</div>
       </div>
       <div class="booking-card">
-        <div class="priority normal">Free · No booking</div>
+        <div class="priority normal">Free · No booking needed</div>
         <h4>🚌 Game Day Express shuttle</h4>
-        <p>No pre-registration and no cost. Show your match ticket at Aventura Brightline and board. Runs from 3.5 hrs before kickoff to 2 hrs after.</p>
+        <p>No pre-registration, no cost. Show your match ticket at <strong>Golden Glades</strong> (18 min from your hotel) and board. Runs from 3.5 hrs before kickoff to 2 hrs after.</p>
       </div>
       <div class="booking-card">
-        <div class="priority normal">Optional</div>
+        <div class="priority important">Optional</div>
         <h4>🎨 Wynwood Walls tickets</h4>
-        <p>Timed entry for the Walls proper. The surrounding streets are free and nearly as good — skip if you're short on time before kickoff.</p>
+        <p>Timed entry for the Walls proper. The surrounding streets are free and nearly as good — skip if you're tight before kickoff.</p>
       </div>
     </div>
   </div>
 
   <!-- TIPS -->
   <div class="day-content" id="day-tips">
-    <div class="section-title" style="margin-top:0;padding-top:0;border-top:none;">Things that bite</div>
+    <div class="section-title first">Things that bite</div>
     <div class="tips-grid">
+      <div class="tip-card alert">
+        <div class="tip-emoji">🚗</div>
+        <h4>Your car is at the wrong airport</h4>
+        <p>Booked at <strong>MIA for 7 PM Friday</strong>; you land at <strong>FLL at 11:58 PM</strong> and their counter shuts at 8. See the <strong>⚠️ Your Car</strong> tab. This is the one thing that will actually ruin a day.</p>
+      </div>
       <div class="tip-card alert">
         <div class="tip-emoji">✕</div>
         <h4>The Fan Festival is closed</h4>
-        <p>Bayfront Park ran <strong>13 June – 6 July</strong> and shut down twelve days before you land. Half the guides online still list it as a thing to do. It isn't there.</p>
-      </div>
-      <div class="tip-card alert">
-        <div class="tip-emoji">⏱️</div>
-        <h4>Extra time is live Saturday</h4>
-        <p>The bronze final isn't a friendly. Level after 90 means <strong>extra time, then penalties</strong>. Your Saturday could run past 8 PM. Book nothing before 9.</p>
+        <p>Bayfront Park ran <strong>13 June – 6 July</strong> and shut twelve days before you land. Half the guides online still list it as a thing to do. It isn't there.</p>
       </div>
       <div class="tip-card alert">
         <div class="tip-emoji">💨</div>
         <h4>Hookah lounges open at night</h4>
-        <p>This is the trap. <strong>PIPA opens 5 PM. Limbo opens 6 PM.</strong> The Final is at 3 PM. If you want authentic Arabic hookah instead, <strong>Porter House</strong> (17008 Collins, Sunny Isles) opens <strong>12 PM</strong> — but their site says nothing about TVs, so call first.</p>
+        <p>The trap: <strong>PIPA opens 5 PM, Limbo 6 PM</strong>. The Final is at <strong>3 PM</strong>. Grails Wynwood (11 AM) is the answer. For authentic Arabic hookah, <strong>Porter House</strong> (17008 Collins, Sunny Isles) opens 12 PM — but call first, their site says nothing about TVs.</p>
+      </div>
+      <div class="tip-card alert">
+        <div class="tip-emoji">⏱️</div>
+        <h4>Extra time is live Saturday</h4>
+        <p>The bronze final isn't a friendly. Level after 90 means <strong>extra time, then penalties</strong>. Saturday could run past 8 PM.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-emoji">🚐</div>
+        <h4>Your hotel shuttle is free and 24/7</h4>
+        <p>Call <strong>(954) 922-0271, option 4</strong> for on-demand FLL pickup — arrivals level, between T2 and T3 for your terminal. Hotel to airport departs every hour on the hour. Don't pay for an Uber.</p>
       </div>
       <div class="tip-card">
         <div class="tip-emoji">☀️</div>
         <h4>The heat is the opponent</h4>
-        <p><strong>90–92°F with humidity over 80%</strong>, plus a near-daily afternoon thunderstorm that's violent for twenty minutes and then gone. The stadium canopy shades; it doesn't cool.</p>
-      </div>
-      <div class="tip-card">
-        <div class="tip-emoji">🚌</div>
-        <h4>The free shuttle is barely advertised</h4>
-        <p>Ticket holders ride the Game Day Express for nothing from four hubs, no pre-registration. Most fans don't know and drive into the parking nightmare instead.</p>
+        <p><strong>90–92°F, humidity over 80%</strong>, plus a near-daily afternoon thunderstorm that's violent for twenty minutes then gone. The stadium canopy shades; it doesn't cool.</p>
       </div>
       <div class="tip-card">
         <div class="tip-emoji">🎒</div>
@@ -526,17 +608,27 @@
       <div class="tip-card">
         <div class="tip-emoji">☕</div>
         <h4>Order at the ventanita</h4>
-        <p>Every Cuban bakery has a walk-up window. <strong>"Un cortadito y una croqueta"</strong> — about $4, ninety seconds, and better than any $30 brunch on Ocean Drive.</p>
+        <p>Every Cuban bakery has a walk-up window. <strong>"Un cortadito y una croqueta"</strong> — about $4, ninety seconds, and the best thing you'll eat all weekend.</p>
       </div>
       <div class="tip-card">
         <div class="tip-emoji">💵</div>
         <h4>Ocean Drive adds 20%</h4>
-        <p>The sidewalk restaurants are notorious for auto-adding an 18–20% service charge and then leaving the tip line blank. Walk Ocean Drive. Don't eat on it.</p>
+        <p>The sidewalk restaurants auto-add an 18–20% service charge and then leave the tip line blank. Walk Ocean Drive. Don't eat on it.</p>
       </div>
       <div class="tip-card">
-        <div class="tip-emoji">🚗</div>
-        <h4>You're not really in Miami</h4>
-        <p>FLL is 30 miles from South Beach. Everything on this itinerary is built around that — sleep north near the stadium, spend Sunday south, then drive straight to the airport.</p>
+        <div class="tip-emoji">🕐</div>
+        <h4>Miami is an hour ahead</h4>
+        <p>Your 5 PM kickoff is 4 PM in Dallas. Your noon checkout is 11 AM Dallas. Set your watch on landing or you'll misjudge Saturday.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-emoji">🍸</div>
+        <h4>H-Bar is 5–11 PM only</h4>
+        <p>Your hotel bar closes at 11. If the match goes to extra time and you dawdle, you'll miss it. Handy, but not a late-night option.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-emoji">🌊</div>
+        <h4>You lucked out on location</h4>
+        <p>Dania Beach puts you <strong>10 min from Hollywood Beach Broadwalk</strong>, 18 min from the Golden Glades shuttle hub, and 5 min from FLL. Nothing about Saturday requires a long drive.</p>
       </div>
     </div>
   </div>
@@ -549,30 +641,33 @@
         <div class="day-toggle on" id="toggle-1" style="background:#2d6a9f;border-color:#2d6a9f" onclick="toggleDay(1)"><span class="dot" style="background:#fff"></span>Fri · Arrive</div>
         <div class="day-toggle on" id="toggle-2" style="background:#e0417d;border-color:#e0417d" onclick="toggleDay(2)"><span class="dot" style="background:#fff"></span>Sat · Match</div>
         <div class="day-toggle on" id="toggle-3" style="background:#ff8c42;border-color:#ff8c42" onclick="toggleDay(3)"><span class="dot" style="background:#fff"></span>Sun · Final</div>
+        <div class="day-toggle on" id="toggle-4" style="background:#dc2626;border-color:#dc2626" onclick="toggleDay(4)"><span class="dot" style="background:#fff"></span>⚠️ Car problem</div>
       </div>
     </div>
     <div id="map-wrap"><div id="fullmap"></div></div>
     <div class="map-legend">
-      <div class="legend-item"><span class="legend-dot" style="background:#2d6a9f"></span>Friday — land &amp; base</div>
-      <div class="legend-item"><span class="legend-dot" style="background:#e0417d"></span>Saturday — beach, shuttle, stadium</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#2d6a9f"></span>Friday — land FLL, free shuttle to Dania Beach</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#e0417d"></span>Saturday — beach, Golden Glades, stadium</div>
       <div class="legend-item"><span class="legend-dot" style="background:#ff8c42"></span>Sunday — South Beach, Little Havana, Wynwood, FLL</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#dc2626"></span>Where your car is actually booked (MIA)</div>
     </div>
   </div>
 
 </div>
 
 <footer>
-  <strong>Miami's last World Cup match.</strong> Hard Rock Stadium hosted seven fixtures in 2026 and this is the last of them.<br>
-  Built for a 43-hour trip · All times US Eastern (Miami is 1 hour ahead of Dallas).<br><br>
+  <strong>Miami's last World Cup match.</strong> Hard Rock Stadium hosted seven fixtures in 2026 and this is the seventh.<br>
+  Built from your actual bookings · All times US Eastern · Miami is 1 hour ahead of Dallas.<br><br>
   Sources: <a href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/stadiums/miami/transport" target="_blank">FIFA</a> ·
   <a href="https://miamifwc26.com/miami-game-day-express-shuttle/" target="_blank">Miami Host Committee</a> ·
   <a href="https://www.miamidade.gov/wc26mobility/" target="_blank">Miami-Dade</a> ·
-  <a href="https://grailsmiami.com/fifa-world-cup/" target="_blank">Grails Miami</a>
+  <a href="https://grailsmiami.com/fifa-world-cup/" target="_blank">Grails Miami</a> ·
+  <a href="https://www.hyatt.com/hyatt-house/en-US/fllxd-hyatt-house-fort-lauderdale-airport-south-cruise-port/parking-and-transportation" target="_blank">Hyatt House shuttle</a>
 </footer>
 
 <script>
   function showDay(day) {
-    const keys = [1,2,3,'book','tips','map'];
+    const keys = [1,2,3,'car','book','tips','map'];
     document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', keys[i]===day));
     document.querySelectorAll('.day-content').forEach(el => el.classList.remove('active'));
     document.getElementById('day-'+day).classList.add('active');
@@ -580,14 +675,13 @@
     window.scrollTo({top: document.querySelector('.tabs-wrap').offsetTop - 10, behavior:'smooth'});
   }
 
-  // ── Countdown ──────────────────────────────────────────────────
   (function(){
     var el = document.getElementById('cd');
     var KO = new Date('2026-07-18T17:00:00-04:00').getTime();
     function tick(){
       var d = KO - Date.now();
       if (d <= 0) {
-        el.innerHTML = Date.now() < KO + 2*36e5 ? '🔴 <b>KICKOFF — LIVE NOW</b>' : '<b>Full time.</b> Hope it was worth it.';
+        el.innerHTML = Date.now() < KO + 2*36e5 ? '🔴 <b>KICKOFF — LIVE NOW</b>' : '<b>Full time.</b>';
         return;
       }
       var dd=Math.floor(d/864e5), hh=Math.floor(d%864e5/36e5), mm=Math.floor(d%36e5/6e4), ss=Math.floor(d%6e4/1e3);
@@ -596,27 +690,29 @@
     tick(); setInterval(tick,1000);
   })();
 
-  // ── Full Map ───────────────────────────────────────────────────
-  var fm=null, fmDone=false, fmLayers={}, fmOn={1:true,2:true,3:true};
-  var COLORS = {1:'#2d6a9f', 2:'#e0417d', 3:'#ff8c42'};
+  var fm=null, fmDone=false, fmLayers={}, fmOn={1:true,2:true,3:true,4:true};
+  var COLORS = {1:'#2d6a9f', 2:'#e0417d', 3:'#ff8c42', 4:'#dc2626'};
 
   var MARKERS = {
     1: [
-      {n:1, lat:26.0742, lng:-80.1506, info:'FLL — Land 11:58 PM', detail:'American 1393 from DFW · Terminal 3'},
-      {n:2, lat:25.9565, lng:-80.1428, info:'Base — Aventura / Sunny Isles', detail:'15 min from FLL · 15 min from the stadium'}
+      {n:1, lat:26.0742, lng:-80.1506, info:'FLL — land 11:58 PM', detail:'American 1393 · Terminal 3'},
+      {n:2, lat:26.0530, lng:-80.1449, info:'Hyatt House FLL South & Cruise Port', detail:'90 SW 18th Ave, Dania Beach · free 24/7 shuttle'}
     ],
     2: [
-      {n:1, lat:26.0112, lng:-80.1183, info:'Hollywood Beach Broadwalk', detail:'8:30 AM · Go early, off the sand by 10:30'},
-      {n:2, lat:25.9565, lng:-80.1428, info:'Aventura Brightline', detail:'2:15 PM · Free Game Day Express shuttle'},
+      {n:1, lat:26.0112, lng:-80.1183, info:'Hollywood Beach Broadwalk', detail:'9:00 AM · 10 min away · off the sand by 10:30'},
+      {n:2, lat:25.9200, lng:-80.2060, info:'Golden Glades Transit Center', detail:'2:00 PM · free Game Day Express from here'},
       {n:3, lat:25.9580, lng:-80.2389, info:'Hard Rock Stadium', detail:'5:00 PM · England v France · Bronze Final'}
     ],
     3: [
-      {n:1, lat:25.7809, lng:-80.1300, info:'Ocean Drive · Art Deco', detail:'9:45 AM · Walk it, do not eat on it'},
+      {n:1, lat:25.7809, lng:-80.1300, info:'Ocean Drive · Art Deco', detail:'9:45 AM · walk it, do not eat on it'},
       {n:2, lat:25.7657, lng:-80.2196, info:'Little Havana · Domino Park', detail:'11:15 AM · Calle Ocho, Ball & Chain'},
       {n:3, lat:25.7645, lng:-80.2540, info:'Versailles', detail:'Cortadito + croqueta at the ventanita'},
-      {n:4, lat:25.8010, lng:-80.1994, info:'Wynwood Walls', detail:'1:00 PM · Street art district'},
-      {n:5, lat:25.8025, lng:-80.1936, info:'Grails Miami — hookah + the Final', detail:'2:15 PM · 2800 N Miami Ave · Reserve: (305) 912-9924'},
+      {n:4, lat:25.8010, lng:-80.1994, info:'Wynwood Walls', detail:'1:00 PM · street art district'},
+      {n:5, lat:25.8025, lng:-80.1936, info:'Grails — hookah + the Final', detail:'2:15 PM · 2800 N Miami Ave · reserve (305) 912-9924'},
       {n:6, lat:26.0742, lng:-80.1506, info:'FLL — 5:10 PM', detail:'AA1868 departs 7:11 PM'}
+    ],
+    4: [
+      {n:'✕', lat:25.8006, lng:-80.2632, info:'⚠️ U-Save — where your car actually is', detail:'4111 NW 27th St, MIA · 28 mi from FLL · closes 8 PM Friday. Cancel and rebook at FLL.'}
     ]
   };
 
@@ -633,19 +729,21 @@
   function initMap() {
     if (fmDone) { fm && fm.invalidateSize(); return; }
     fmDone = true;
-    fm = L.map('fullmap', {zoomControl:false}).setView([25.90,-80.19], 11);
+    fm = L.map('fullmap', {zoomControl:false}).setView([25.92,-80.19], 11);
     L.control.zoom({position:'bottomright'}).addTo(fm);
     L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
       attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
       subdomains:'abcd', maxZoom:18
     }).addTo(fm);
 
-    [1,2,3].forEach(function(day){
+    [1,2,3,4].forEach(function(day){
       var color = COLORS[day];
       fmLayers[day] = {lines:[], markers:[]};
-      var pts = MARKERS[day].map(function(m){ return [m.lat, m.lng]; });
-      var line = L.polyline(pts, {color:color, weight:4, opacity:0.85, dashArray: day===1?'9 6':null}).addTo(fm);
-      fmLayers[day].lines.push(line);
+      if (MARKERS[day].length > 1) {
+        var pts = MARKERS[day].map(function(m){ return [m.lat, m.lng]; });
+        var line = L.polyline(pts, {color:color, weight:4, opacity:0.85, dashArray: day===1?'9 6':null}).addTo(fm);
+        fmLayers[day].lines.push(line);
+      }
       MARKERS[day].forEach(function(mk){
         var html = '<div style="font-size:13px;line-height:1.65;min-width:200px">'+
           '<strong style="color:'+color+';font-size:14px">'+mk.info+'</strong><br>'+
