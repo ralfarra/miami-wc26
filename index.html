@@ -27,13 +27,30 @@
   .countdown { margin-top: 18px; font-size: 13px; font-weight: 600; letter-spacing: 1px; opacity: 0.9; }
   .countdown b { font-size: 17px; font-weight: 700; letter-spacing: 0; }
 
-  /* Alert banner */
-  .alert-banner {
-    background: #7f1d1d; color: #fff; padding: 14px 16px; text-align: center;
-    font-size: 14px; font-weight: 600; cursor: pointer;
+  /* Numbered steps */
+  .steps { counter-reset: step; margin-top: 4px; }
+  .steps li {
+    list-style: none; counter-increment: step; position: relative;
+    padding: 0 0 12px 34px; font-size: 14px; color: #475569; line-height: 1.6;
   }
-  .alert-banner:hover { background: #991b1b; }
-  .alert-banner span { text-decoration: underline; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 1px;
+    width: 22px; height: 22px; border-radius: 50%; background: #e0417d; color: #fff;
+    font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li strong { color: #1a2332; }
+
+  /* House vs Place */
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .vs-card { border-radius: 12px; padding: 16px; font-size: 13px; line-height: 1.55; }
+  .vs-card.yes { background: #f0fdf4; border: 2px solid #16a34a; }
+  .vs-card.no { background: #fef2f2; border: 2px solid #dc2626; }
+  .vs-card .vs-h { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .vs-card.yes .vs-h { color: #15803d; }
+  .vs-card.no .vs-h { color: #b91c1c; }
+  .vs-card .vs-num { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; margin: 6px 0; display: block; }
+  @media (max-width: 600px) { .vs { grid-template-columns: 1fr; } }
 
   .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
 
@@ -179,10 +196,6 @@
   <div class="countdown" id="cd">Loading…</div>
 </div>
 
-<div class="alert-banner" onclick="showDay('car')">
-  ⚠️ Right airport now — but NÜ closes at 11:30 PM and you land at 11:58 PM. Call them today. <span>What to do →</span>
-</div>
-
 <div class="tabs-wrap">
   <div class="tabs">
     <div class="tab active" onclick="showDay(1)">Fri Jul 17</div>
@@ -217,10 +230,43 @@
       <div class="stop">
         <div class="stop-icon green">🚐</div>
         <div>
-          <div class="stop-time">~12:20 AM · Free · Runs 24/7</div>
+          <div class="stop-time">~12:20 AM · Free · Runs 24/7 · On demand</div>
           <div class="stop-title">Call the Hyatt House shuttle — don't book an Uber</div>
-          <div class="stop-desc">Your hotel runs a <strong>complimentary 24/7 on-demand airport shuttle</strong>. Once you have bags, call <strong>(954) 922-0271</strong> and <strong>press option 4</strong> to reach the driver directly. Pickup is on the <strong>arrivals level</strong> — between Terminals 1 &amp; 2, between Terminals 2 &amp; 3, or at the end of Terminal 4. You land at T3, so wait between T2 and T3.</div>
-          <div class="stop-tip good">✅ This is why Friday night is fine regardless of what happens with the car — <strong>NÜ closes at 11:30 PM, half an hour before you land</strong>. Ride the free shuttle, deal with the car in daylight. See the <strong>⚠️ Your Car</strong> tab.</div>
+          <div class="stop-desc">Your hotel runs a <strong>complimentary airport shuttle, 24 hours a day, on demand</strong> — it doesn't run to a timetable inbound, it comes when you call. Exact procedure:</div>
+          <ol class="steps">
+            <li>Land at <strong>Terminal 3</strong> and collect your bags first. Don't call before you have them — the van comes on demand and you don't want it circling.</li>
+            <li>Call <strong>(954) 922-0271</strong> and <strong>press option 4</strong>. That routes you straight to the driver, not the front desk.</li>
+            <li>Go to the <strong>arrivals level</strong> (baggage claim level, ground floor) and wait at one of three pickup points: <strong>between Terminals 1 &amp; 2</strong>, <strong>between Terminals 2 &amp; 3</strong>, or <strong>at the end of Terminal 4</strong>. You land at T3 — <strong>walk to the T2/T3 gap</strong> and tell the driver that's where you are.</li>
+            <li>Board only a van marked <strong>Hyatt House</strong>. Read the warning below before you get on anything.</li>
+            <li>Ride is roughly <strong>5–10 minutes</strong> — you're 3 miles from the terminal.</li>
+          </ol>
+          <div class="stop-tip good">✅ This is why Friday night is fine no matter what happens with the car — <strong>NÜ closes at 11:30 PM, half an hour before you land</strong>. Ride the free shuttle, deal with the car in daylight. See the <strong>⚠️ Your Car</strong> tab.</div>
+        </div>
+      </div>
+
+      <div class="stop danger">
+        <div class="stop-icon red">⚠️</div>
+        <div>
+          <div class="stop-time">You asked — here's the answer</div>
+          <div class="stop-title">Yes, it goes to your hotel. But there's a decoy across the street.</div>
+          <div class="stop-desc">The shuttle you reach on <strong>(954) 922-0271</strong> is <strong>Hyatt House's own van</strong> and it drops at Hyatt House, 90 SW 18th Ave — your hotel. That part is fine.<br><br>The catch: there is a <strong>second, almost identically named Hyatt directly across the street</strong>. It has its own separate 24/7 airport shuttle, and — genuinely — <strong>you also request it by pressing option 4</strong>. Two near-identical names, two Hyatt-branded vans at the same FLL pickup points, same menu option. This is an easy mistake to make at 12:30 AM.</div>
+          <div class="vs">
+            <div class="vs-card yes">
+              <div class="vs-h">✅ Hyatt HOUSE — yours</div>
+              90 SW 18th Ave<br>
+              <span class="vs-num">(954) 922-0271</span>
+              Confirmation 40023B22797096<br>
+              Van reads <strong>Hyatt House</strong>
+            </div>
+            <div class="vs-card no">
+              <div class="vs-h">✕ Hyatt PLACE — not yours</div>
+              91 SW 18th Ave (across the road)<br>
+              <span class="vs-num">(954) 922-0436</span>
+              Different hotel, different shuttle<br>
+              Van reads <strong>Hyatt Place</strong>
+            </div>
+          </div>
+          <div class="stop-tip warn">Dial <strong>0271</strong>, not 0436. Before boarding, ask the driver out loud: <em>"Is this Hyatt House?"</em> If you do end up at the Place, it's not a disaster — you're 90 seconds' walk from your actual lobby, just cross SW 18th Ave. But at 12:30 AM with bags, get it right the first time.</div>
         </div>
       </div>
 
@@ -498,7 +544,15 @@
         <div>
           <div class="stop-time">The actual walk from gate to car</div>
           <div class="stop-title">You cannot be there before ~12:50 AM</div>
-          <div class="stop-desc">NÜ is <strong>not</strong> in the FLL Rental Car Center — it's an off-airport affiliate called <strong>CorpUSA</strong> at 2900 SE 6th Ave, and their own instructions are: land, get bags, <em>take the airport bus to the Rental Car Center</em>, walk to <strong>stop G</strong>, then wait for a second NÜ shuttle to the lot.<br><br>Wheels down 11:58 → jet bridge and bags ~12:20 AM → airport bus ~12:30 AM → stop G, shuttle, and the ride ~12:50 AM. That's <strong>an hour and twenty minutes after they closed</strong>, across two shuttles that reviewers routinely say take over an hour by themselves.</div>
+          <div class="stop-desc">NÜ is <strong>not</strong> in the FLL Rental Car Center — it's an off-airport affiliate called <strong>CorpUSA</strong> at 2900 SE 6th Ave. Their own instructions, verbatim from your confirmation:</div>
+          <ol class="steps">
+            <li>Land at FLL and <strong>gather your luggage</strong>.</li>
+            <li>Take the <strong>airport bus to the Rental Car Center</strong>.</li>
+            <li>Proceed to <strong>stop G</strong>, where the NÜ Car Rentals shuttle picks you up.</li>
+            <li>Ride to <strong>2900 SE 6th Ave</strong> and collect the car. Local office: <strong>954-754-8588</strong>.</li>
+          </ol>
+          <div class="stop-desc" style="margin-top:10px">That's <strong>two separate shuttles</strong> after baggage claim. Wheels down 11:58 → jet bridge and bags ~12:20 AM → airport bus ~12:30 AM → stop G, wait, ride ~12:50 AM. <strong>An hour and twenty minutes after they closed</strong> — and reviewers routinely report the two-shuttle relay alone taking over an hour.</div>
+          <div class="stop-tip warn">Compare that to your hotel's van: one call, one vehicle, straight to the door, free, at any hour. Even if NÜ agrees to wait, Friday night on the shuttle is the better trip.</div>
         </div>
       </div>
 
@@ -523,12 +577,29 @@
       </div>
 
       <div class="stop">
-        <div class="stop-icon orange">⚠️</div>
+        <div class="stop-icon orange">📸</div>
         <div>
-          <div class="stop-time">Whatever happens · Go in with your eyes open</div>
-          <div class="stop-title">Two things NÜ will try at the counter</div>
-          <div class="stop-desc"><strong>1. The toll transponder.</strong> Your confirmation says <em>"all vehicles are equipped with toll devices that cannot be removed, please inquire locally."</em> South Florida is wall-to-wall tolls and these agencies typically bill a daily device fee whether you use it or not. Ask the price per day before you sign.<br><br><strong>2. The upsell.</strong> NÜ's review history across BBB and Trustpilot is heavy with reports of charges for insurance and fuel packages customers say they didn't authorize, plus disputed pre-existing damage claims. <strong>Photograph the car — every panel, the wheels, the windscreen — before you drive off</strong>, and read the line items before signing.</div>
-          <div class="stop-tip warn">A credit card in your own name is required for the deposit hold. Make sure there's room on the Visa ••0580 — the hold is separate from the $34.96 you already paid.</div>
+          <div class="stop-time">At the counter · Do all six · Takes 5 minutes</div>
+          <div class="stop-title">Photograph everything before you drive off</div>
+          <div class="stop-desc">NÜ's record across <a href="https://www.bbb.org/us/fl/ft-lauderdale/profile/car-rental/nu-car-rental-0633-92034004/complaints" target="_blank" style="color:#e0417d;font-weight:600">BBB</a> and <a href="https://www.trustpilot.com/review/www.nucarrentals.com/location/fort-lauderdale-hollywood-international-airport" target="_blank" style="color:#e0417d;font-weight:600">Trustpilot</a> is heavy with disputed pre-existing damage claims and charges customers say they never authorised. Five minutes in the lot is your entire defence:</div>
+          <ol class="steps">
+            <li><strong>Video walk-around first.</strong> One continuous clip, slow lap of the car, before a still photo. A video is harder to argue with than stills and timestamps itself.</li>
+            <li><strong>Then stills of every panel</strong> — all four corners, both bumpers, each wheel and alloy, the windscreen (chips!), the roof, and the mirrors.</li>
+            <li><strong>Interior:</strong> seats, any stains or burns, and a shot of the <strong>odometer and fuel gauge</strong>. That kills both the mileage and the fuel-level argument.</li>
+            <li><strong>Photograph the signed agreement itself</strong>, all pages, and any damage diagram they mark up.</li>
+            <li><strong>Do the same on return</strong> — same panels, same odometer, same fuel gauge — and get a printed or emailed <strong>closed-out receipt showing zero balance</strong> before you walk to the shuttle. Do not accept "we'll email it later."</li>
+            <li>If a scratch is already there, <strong>make them write it on the form</strong> before you leave. Photos alone are weaker than photos plus their own paperwork.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-icon orange">💳</div>
+        <div>
+          <div class="stop-time">At the counter · The three charges to refuse or question</div>
+          <div class="stop-title">Read every line item before signing</div>
+          <div class="stop-desc"><strong>1. The toll transponder.</strong> Your confirmation says <em>"all vehicles are equipped with toll devices that cannot be removed, please inquire locally."</em> South Florida is wall-to-wall cashless tolls, so you can't simply avoid them — but these agencies typically bill a <strong>daily device fee whether or not you use a toll</strong>. Ask the per-day price up front and get it in writing. On a 2-day rental this can quietly cost more than the car.<br><br><strong>2. Insurance and fuel packages.</strong> The most common complaint against NÜ is being charged for coverage or a prepaid fuel package the customer says they declined. <strong>Say no clearly, then check the total on the screen before you sign.</strong> Your Chase Sapphire (the Visa ••0580 you paid with) likely carries primary rental collision coverage — check your benefits before you travel so you can decline confidently.<br><br><strong>3. The deposit hold.</strong> A credit card <em>in your own name</em> is mandatory. The hold is separate from and much larger than the $34.96 you already paid, so make sure there's headroom on the card.</div>
+          <div class="stop-tip warn">Also in the terms: <strong>the car cannot leave Florida</strong>, and there are extra charges for additional drivers and refuelling. Not an issue for this trip, but don't sign a Georgia road-trip fantasy.</div>
         </div>
       </div>
     </div>
@@ -616,7 +687,12 @@
       <div class="tip-card">
         <div class="tip-emoji">🚐</div>
         <h4>Your hotel shuttle is free and 24/7</h4>
-        <p>Call <strong>(954) 922-0271, option 4</strong> for on-demand FLL pickup — arrivals level, between T2 and T3 for your terminal. Hotel to airport departs every hour on the hour. Don't pay for an Uber.</p>
+        <p>Call <strong>(954) 922-0271, option 4</strong> for on-demand FLL pickup — arrivals level, between T2 and T3 for your terminal. Inbound it's on demand; <strong>hotel to airport leaves every hour on the hour</strong>, so Sunday you'd catch it at :00, not whenever.</p>
+      </div>
+      <div class="tip-card alert">
+        <div class="tip-emoji">🏨</div>
+        <h4>There are two Hyatts, 30 feet apart</h4>
+        <p>Hyatt <strong>House</strong> (yours, 90 SW 18th Ave, <strong>922-0271</strong>) and Hyatt <strong>Place</strong> (91 SW 18th Ave, <strong>922-0436</strong>) sit across the street with near-identical names — and <em>both</em> run their own 24/7 shuttle requested via <strong>option 4</strong>. Check the van says <strong>House</strong>.</p>
       </div>
       <div class="tip-card">
         <div class="tip-emoji">☀️</div>
