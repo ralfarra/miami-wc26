@@ -201,7 +201,7 @@
     <div class="tab active" onclick="showDay(1)">Fri Jul 17</div>
     <div class="tab" onclick="showDay(2)">Sat Jul 18 · Match</div>
     <div class="tab" onclick="showDay(3)">Sun Jul 19 · Final</div>
-    <div class="tab danger" onclick="showDay('car')">⚠️ Your Car</div>
+    <div class="tab" onclick="showDay('car')">✅ Your Car</div>
     <div class="tab" onclick="showDay('book')">Bookings</div>
     <div class="tab" onclick="showDay('tips')">Tips</div>
     <div class="tab" onclick="showDay('map')">Full Map</div>
@@ -240,7 +240,7 @@
             <li>Board only a van marked <strong>Hyatt House</strong>. Read the warning below before you get on anything.</li>
             <li>Ride is roughly <strong>5–10 minutes</strong> — you're 3 miles from the terminal.</li>
           </ol>
-          <div class="stop-tip good">✅ This is why Friday night is fine no matter what happens with the car — <strong>NÜ closes at 11:30 PM, half an hour before you land</strong>. Ride the free shuttle, deal with the car in daylight. See the <strong>⚠️ Your Car</strong> tab.</div>
+          <div class="stop-tip good">✅ The car is sorted — you moved pickup to <strong>9:00 AM Saturday</strong>, so Friday night you just ride the free shuttle and sleep. Nothing to collect at midnight. See the <strong>✅ Your Car</strong> tab.</div>
         </div>
       </div>
 
@@ -309,12 +309,22 @@
       </div>
 
       <div class="stop">
+        <div class="stop-icon red">🚗</div>
+        <div>
+          <div class="stop-time">~9:00 AM · Pickup moved here</div>
+          <div class="stop-title">Pick up the NÜ car</div>
+          <div class="stop-desc">You called the branch and moved pickup off that impossible Friday-midnight slot to <strong>9:00 AM today</strong> — NÜ opens at 8:00 AM, so this works cleanly. Getting there: <strong>Uber straight to 2900 SE 6th Ave</strong> (~$15, ~10 min, it's 5 min from the hotel), or take the free two-shuttle route — hotel van to FLL, then NÜ's shuttle from <strong>stop G</strong> at the Rental Car Center. Now you have wheels for the rest of the weekend.</div>
+          <div class="stop-tip">Before you drive off, do the 5-minute damage video + line-item check on the <strong>✅ Your Car</strong> tab. NÜ's whole reputation is disputed damage and sneaky add-ons — that's your defence.</div>
+        </div>
+      </div>
+
+      <div class="stop">
         <div class="stop-icon blue">🌊</div>
         <div>
-          <div class="stop-time">9:00 AM · 10 min away · Go early</div>
-          <div class="stop-title">Hollywood Beach Broadwalk</div>
-          <div class="stop-desc">Genuine luck of your hotel's location: you're in Dania Beach, and the <strong>Hollywood Beach Broadwalk</strong> is ten minutes south. A 2.5-mile paved oceanfront promenade — old Florida, unpolished, no velvet rope, and a fraction of the posing you'd get on Ocean Drive. Coffee, walk, swim. <strong>Dania Beach Pier</strong> is even closer if you want to keep it to an hour.</div>
-          <div class="stop-tip">By 10:30 it's <strong>90°F at 80% humidity</strong>. Be off the sand by then. Save the famous Miami stuff for tomorrow — you have a full day for it and none of it survives an afternoon in July anyway.</div>
+          <div class="stop-time">~10:30 AM · 10 min by car · If the pickup went fast</div>
+          <div class="stop-title">Hollywood Beach Broadwalk (bonus, not the plan)</div>
+          <div class="stop-desc">Genuine luck of your hotel's location: you're in Dania Beach, and the <strong>Hollywood Beach Broadwalk</strong> is ten minutes south. A 2.5-mile paved oceanfront promenade — old Florida, unpolished, no velvet rope, and a fraction of the posing you'd get on Ocean Drive. Coffee, walk, swim. <strong>Dania Beach Pier</strong> is even closer if you want to keep it to twenty minutes.</div>
+          <div class="stop-tip">If the car pickup ran long, don't force this — it's a bonus. By 10:30 it's <strong>90°F at 80% humidity</strong> anyway, so keep it short and save the famous Miami stuff for tomorrow.</div>
         </div>
       </div>
 
@@ -343,7 +353,7 @@
           <div class="stop-time">2:00 PM · Free · No pre-registration</div>
           <div class="stop-title">Get to Golden Glades, then ride free to the stadium</div>
           <div class="stop-desc">Miami-Dade runs <strong>free</strong> Game Day Express coaches to Hard Rock from four hubs. The one that matters to you is <strong>Golden Glades Transit Center</strong> — about <strong>18 minutes</strong> from Dania Beach, straight down I-95. Shuttles start 3.5 hours before kickoff (1:30 PM) and run until 2 hours after the whistle. Show that day's match ticket and board. That's the whole process.</div>
-          <div class="stop-tip warn">⚠️ <strong>Do not drive to the stadium itself.</strong> Match-day parking without a pre-paid pass is not happening, and the post-match exit queue is the worst hour of any trip to Hard Rock. Note the shuttle <em>lots</em> (Golden Glades is Lot 95) still need a paid parking pass — so if you don't sort a car, just Uber to Golden Glades for ~$25 and ride free from there.</div>
+          <div class="stop-tip warn">⚠️ <strong>Don't drive into the stadium itself.</strong> Match-day parking without a pre-paid pass isn't happening, and the post-match exit is the worst hour at Hard Rock. Now that you've got the car, drive the 18 min to <strong>Golden Glades</strong> and ride the free express in — just note the lot there (Lot 95) needs a paid parking pass, so grab that in advance. Prefer zero hassle? Leave the car at the hotel and Uber to Golden Glades for ~$25.</div>
         </div>
       </div>
 
@@ -499,16 +509,16 @@
   <!-- CAR -->
   <div class="day-content" id="day-car">
     <div class="day-header">
-      <div class="day-label" style="color:#b91c1c">Half fixed &nbsp;·&nbsp; One call still to make</div>
-      <h2>Right airport. Wrong clock.</h2>
+      <div class="day-label" style="color:#15803d">Sorted &nbsp;·&nbsp; No calls left to make</div>
+      <h2>Right airport. Right clock now.</h2>
       <div class="route">Expedia #73497422829664 · NÜ Car Rentals · Kia Forte</div>
     </div>
 
-    <div class="verdict-box red">
-      <div class="vlabel">Good news, then the catch</div>
-      <p><strong>You fixed the big one.</strong> U-Save at MIA is cancelled, and the new booking is at <strong>FLL</strong> where you actually land. That was the trip-ruiner. Well done.</p>
-      <p><strong>But the pickup time is still impossible.</strong> You booked pickup for <strong>11:30 PM Friday</strong>. NÜ's own website says the Fort Lauderdale branch runs <strong>8:00 AM to 11:30 PM, seven days a week</strong>. Your pickup time <em>is</em> their closing time — and your plane doesn't touch down until <strong>11:58 PM</strong>, twenty-eight minutes after they've locked up.</p>
-      <p>Expedia's terms say vehicles are held <strong>"up to 2 hours past your reservation <em>and within operational hours</em>."</strong> That last clause is the killer: operational hours end at 11:30 PM, so the two-hour grace is worth zero minutes to you.</p>
+    <div class="verdict-box">
+      <div class="vlabel">Both problems fixed</div>
+      <p><strong>You fixed the big one first:</strong> U-Save at MIA is cancelled, and the booking moved to <strong>FLL</strong> where you actually land.</p>
+      <p><strong>And you've now fixed the clock.</strong> You called the branch and left a note to collect the car at <strong>9:00 AM Saturday</strong> instead of the impossible 11:30 PM Friday slot. NÜ opens at <strong>8:00 AM</strong>, so a 9 AM pickup is well inside their hours — no closing-time problem, no two-hour-grace gamble. Friday night you just ride the free hotel shuttle and sleep.</p>
+      <p>All that's left is the counter itself: get to NÜ Saturday morning, protect yourself on damage and add-ons, and drive off. The checklists below still matter.</p>
     </div>
 
     <div class="cmp-wrap">
@@ -521,58 +531,35 @@
         </tr>
         <tr>
           <td><strong>Pick-up</strong></td>
-          <td class="bad">Fri Jul 17, 11:30 PM</td>
-          <td>You land <strong>11:58 PM</strong>. NÜ closes <strong>11:30 PM</strong> — you'd reach their lot around <strong>12:50 AM</strong></td>
+          <td class="ok">Sat Jul 18, 9:00 AM</td>
+          <td class="ok">✅ Moved by phone. NÜ opens 8 AM — you're well inside hours.</td>
         </tr>
         <tr>
           <td><strong>Drop-off</strong></td>
           <td>Sun Jul 19, 10:00 PM</td>
-          <td>Harmless — you'll return it ~5:00 PM. You're just paying for hours you won't use.</td>
+          <td>Return it ~5:00 PM before your 7:11 PM flight. A few unused hours, harmless.</td>
         </tr>
         <tr>
           <td><strong>Cost</strong></td>
-          <td class="bad">$34.96 — non-refundable</td>
-          <td>Terms say <strong>no changes or cancellation allowed</strong>. Walking away costs you $34.96.</td>
+          <td class="ok">$34.96 — already paid</td>
+          <td>Now money well spent — you'll actually drive it Sat &amp; Sun.</td>
         </tr>
       </table>
     </div>
 
-    <div class="section-title">Why 11:58 PM doesn't become 11:58 PM</div>
+    <div class="section-title">Getting to NÜ Saturday morning</div>
     <div class="stops">
-      <div class="stop danger">
-        <div class="stop-icon red">🕛</div>
-        <div>
-          <div class="stop-time">The actual walk from gate to car</div>
-          <div class="stop-title">You cannot be there before ~12:50 AM</div>
-          <div class="stop-desc">NÜ is <strong>not</strong> in the FLL Rental Car Center — it's an off-airport affiliate called <strong>CorpUSA</strong> at 2900 SE 6th Ave. Their own instructions, verbatim from your confirmation:</div>
-          <ol class="steps">
-            <li>Land at FLL and <strong>gather your luggage</strong>.</li>
-            <li>Take the <strong>airport bus to the Rental Car Center</strong>.</li>
-            <li>Proceed to <strong>stop G</strong>, where the NÜ Car Rentals shuttle picks you up.</li>
-            <li>Ride to <strong>2900 SE 6th Ave</strong> and collect the car. Local office: <strong>954-754-8588</strong>.</li>
-          </ol>
-          <div class="stop-desc" style="margin-top:10px">That's <strong>two separate shuttles</strong> after baggage claim. Wheels down 11:58 → jet bridge and bags ~12:20 AM → airport bus ~12:30 AM → stop G, wait, ride ~12:50 AM. <strong>An hour and twenty minutes after they closed</strong> — and reviewers routinely report the two-shuttle relay alone taking over an hour.</div>
-          <div class="stop-tip warn">Compare that to your hotel's van: one call, one vehicle, straight to the door, free, at any hour. Even if NÜ agrees to wait, Friday night on the shuttle is the better trip.</div>
-        </div>
-      </div>
-
-      <div class="stop danger">
-        <div class="stop-icon red">📞</div>
-        <div>
-          <div class="stop-time">Do this today · 5 minutes</div>
-          <div class="stop-title">Call the local branch: 954-754-8588</div>
-          <div class="stop-desc">Not Expedia, not the 800 number — the <strong>local Fort Lauderdale office</strong>. Tell them plainly: <em>"My flight AA1393 lands at FLL at 11:58 PM Friday the 17th. My reservation 73497422829664 is for an 11:30 PM pickup. Can you hold the car and have someone there for a roughly 12:50 AM arrival?"</em><br><br>Get a name. If they say yes, you're done and the itinerary works as written. If they say no, go to the fallback below.<br><br>Headquarters, if the branch won't engage: <strong>+1 210-201-0280</strong>.</div>
-          <div class="stop-tip">Expedia says no changes are allowed — but that's Expedia's channel, not the branch's counter. Local offices routinely accommodate a late arrival if you warn them. It costs one phone call to find out.</div>
-        </div>
-      </div>
-
       <div class="stop">
         <div class="stop-icon green">🚐</div>
         <div>
-          <div class="stop-time">If they say no · The fallback</div>
-          <div class="stop-title">Eat the $34.96 and pick the car up in daylight</div>
-          <div class="stop-desc">Here's the thing that makes this easy: <strong>you never needed a car on Friday night anyway.</strong> Your hotel runs a free 24/7 on-demand shuttle from FLL — call (954) 922-0271, option 4. Friday night was always covered.</div>
-          <div class="stop-tip good">✅ <strong>So: take the hotel shuttle Friday, and pick up a car Saturday morning or Sunday morning instead</strong> — either from NÜ at 8:00 AM when they open (ask if they'll honor the booking a few hours late), or from any major brand in the FLL Rental Car Center, which is on-airport and doesn't involve two shuttles. $34.96 is a cheap lesson.</div>
+          <div class="stop-time">Saturday · aim to leave the hotel ~8:15 AM</div>
+          <div class="stop-title">Two easy ways to reach the counter</div>
+          <div class="stop-desc">NÜ is <strong>not</strong> in the FLL Rental Car Center — it's an off-airport affiliate (<strong>CorpUSA</strong>) at <strong>2900 SE 6th Ave</strong>, about 5 minutes from the hotel. Two ways there:</div>
+          <ol class="steps">
+            <li><strong>Fast route:</strong> Uber straight to 2900 SE 6th Ave — <strong>~$15, ~10 minutes</strong>. On a match day when the morning is tight, this is worth it.</li>
+            <li><strong>Free route:</strong> hotel shuttle to FLL (leaves on the hour), then the <strong>airport bus to the Rental Car Center</strong>, then NÜ's own shuttle from <strong>stop G</strong>. Free, but it's two hops — allow 45 min.</li>
+          </ol>
+          <div class="stop-desc" style="margin-top:10px">Local office if you need it: <strong>954-754-8588</strong>. A 9 AM pickup is inside their 8 AM–11:30 PM hours, so there's no hold or grace-period issue left to worry about.</div>
         </div>
       </div>
 
@@ -606,7 +593,7 @@
 
     <div class="verdict-box">
       <div class="vlabel">The one-sentence version</div>
-      <p>Call <strong>954-754-8588</strong> today and ask them to hold the Kia for a 12:50 AM arrival. If they won't, ride the free hotel shuttle Friday night and collect the car Saturday morning instead — you don't need it until then anyway.</p>
+      <p>Done: ride the free hotel shuttle Friday night, then collect the Kia from NÜ at <strong>9:00 AM Saturday</strong> — Uber to <strong>2900 SE 6th Ave</strong> (~$15) or take the free two-shuttle route — and shoot the damage video before you drive off.</p>
     </div>
   </div>
 
@@ -614,10 +601,11 @@
   <div class="day-content" id="day-book">
     <div class="section-title first">Everything that's booked — and what isn't</div>
     <div class="booking-grid">
-      <div class="booking-card urgent-card">
-        <div class="priority urgent">Booked · Call them today</div>
-        <h4>🚗 NÜ Car Rentals — pickup is 28 min before you land</h4>
-        <p>Expedia <strong>73497422829664</strong> · Kia Forte or similar · $34.96, <strong>non-refundable</strong><br>2900 SE 6th Ave, Fort Lauderdale (off-airport, via CorpUSA)<br>Fri 11:30 PM – Sun 10:00 PM. <strong>NÜ closes at 11:30 PM; you land at 11:58 PM.</strong><br><br>📞 Branch: <a href="tel:+19547548588">954-754-8588</a> — ask them to hold it for ~12:50 AM.</p>
+      <div class="booking-card confirmed-card">
+        <div class="priority confirmed">Booked · Sorted ✅</div>
+        <h4>🚗 NÜ Car Rentals — pickup moved to Sat 9 AM</h4>
+        <p>Expedia <strong>73497422829664</strong> · Kia Forte or similar · $34.96, already paid<br>2900 SE 6th Ave, Ft. Lauderdale (off-airport, via CorpUSA)<br>Pickup <strong>Sat Jul 18, 9:00 AM</strong> – drop Sun 10:00 PM (return ~5 PM).<br><br>📞 Branch: <a href="tel:+19547548588">954-754-8588</a>. NÜ opens 8 AM, so 9 AM is inside hours.</p>
+        <div class="confirmed-badge">✅ Pickup moved to Saturday morning</div>
       </div>
       <div class="booking-card confirmed-card">
         <div class="priority confirmed">Cancelled ✅</div>
@@ -659,10 +647,10 @@
   <div class="day-content" id="day-tips">
     <div class="section-title first">Things that bite</div>
     <div class="tips-grid">
-      <div class="tip-card alert">
+      <div class="tip-card">
         <div class="tip-emoji">🚗</div>
-        <h4>NÜ closes at 11:30 PM</h4>
-        <p>Your pickup time <em>is</em> their closing time, and you land at <strong>11:58 PM</strong>. The "2-hour hold" only applies <em>within operational hours</em>, so it's worth nothing. Call <strong>954-754-8588</strong>. See the <strong>⚠️ Your Car</strong> tab.</p>
+        <h4>Car pickup is 9 AM Saturday</h4>
+        <p>You moved it off the impossible Friday-midnight slot. NÜ opens <strong>8 AM</strong>, so 9 AM works. Uber to <strong>2900 SE 6th Ave</strong> (~$15) or take the free FLL two-shuttle route. See the <strong>✅ Your Car</strong> tab.</p>
       </div>
       <div class="tip-card alert">
         <div class="tip-emoji">🧾</div>
@@ -740,7 +728,7 @@
         <div class="day-toggle on" id="toggle-1" style="background:#2d6a9f;border-color:#2d6a9f" onclick="toggleDay(1)"><span class="dot" style="background:#fff"></span>Fri · Arrive</div>
         <div class="day-toggle on" id="toggle-2" style="background:#e0417d;border-color:#e0417d" onclick="toggleDay(2)"><span class="dot" style="background:#fff"></span>Sat · Match</div>
         <div class="day-toggle on" id="toggle-3" style="background:#ff8c42;border-color:#ff8c42" onclick="toggleDay(3)"><span class="dot" style="background:#fff"></span>Sun · Final</div>
-        <div class="day-toggle on" id="toggle-4" style="background:#dc2626;border-color:#dc2626" onclick="toggleDay(4)"><span class="dot" style="background:#fff"></span>⚠️ Car pickup</div>
+        <div class="day-toggle on" id="toggle-4" style="background:#16a34a;border-color:#16a34a" onclick="toggleDay(4)"><span class="dot" style="background:#fff"></span>🚗 Car pickup</div>
       </div>
     </div>
     <div id="map-wrap"><div id="fullmap"></div></div>
@@ -748,7 +736,7 @@
       <div class="legend-item"><span class="legend-dot" style="background:#2d6a9f"></span>Friday — land FLL, free shuttle to Dania Beach</div>
       <div class="legend-item"><span class="legend-dot" style="background:#e0417d"></span>Saturday — beach, Golden Glades, stadium</div>
       <div class="legend-item"><span class="legend-dot" style="background:#ff8c42"></span>Sunday — South Beach, Little Havana, Wynwood, FLL</div>
-      <div class="legend-item"><span class="legend-dot" style="background:#dc2626"></span>NÜ car pickup — closes 11:30 PM, call ahead</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#16a34a"></span>NÜ car pickup — Sat 9 AM, 2900 SE 6th Ave</div>
     </div>
   </div>
 
@@ -790,7 +778,7 @@
   })();
 
   var fm=null, fmDone=false, fmLayers={}, fmOn={1:true,2:true,3:true,4:true};
-  var COLORS = {1:'#2d6a9f', 2:'#e0417d', 3:'#ff8c42', 4:'#dc2626'};
+  var COLORS = {1:'#2d6a9f', 2:'#e0417d', 3:'#ff8c42', 4:'#16a34a'};
 
   var MARKERS = {
     1: [
@@ -811,7 +799,7 @@
       {n:6, lat:26.0742, lng:-80.1506, info:'FLL — 5:10 PM', detail:'AA1868 departs 7:11 PM'}
     ],
     4: [
-      {n:'!', lat:26.08795, lng:-80.13888, info:'⚠️ NÜ Car Rentals (CorpUSA)', detail:'2900 SE 6th Ave · off-airport, two shuttles via stop G · closes 11:30 PM, you land 11:58 PM. Call 954-754-8588.'}
+      {n:'✓', lat:26.08795, lng:-80.13888, info:'NÜ Car Rentals (CorpUSA)', detail:'2900 SE 6th Ave · pickup Sat 9 AM · Uber ~$15 or free stop-G shuttle · 954-754-8588'}
     ]
   };
 
